@@ -92,3 +92,9 @@ section, footer { scroll-margin-top: 76px; }
 .hero-section { position: relative; z-index: 2; background: #080b12; }
 .section-block { position: relative; z-index: 1; background: transparent !important; }
 .section-block.tech-grid-bg { background-color: rgba(8, 11, 18, 0.35) !important; }
+.about-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 2.75rem; }
+.metric-cell { padding: 1.5rem 1.25rem; border-right: 1px solid var(--hairline); }
+.metric-cell:last-child { border-right: none; }
+.metric-num { font-family: var(--font-display); font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 700; color: #fff; }
+.metric-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neutral-titanium); margin-top: 0.3rem; }
+@media (max-width: 960px) { .about-metrics { grid-template-columns: repeat(2, 1fr); } .metric-cell { border-bottom: 1px solid var(--hairline); } }

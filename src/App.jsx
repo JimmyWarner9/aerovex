@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 import { ArrowRight, Layers, Menu, RotateCcw, X } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
+import { useAerovexGsap } from './hooks/useAerovexGsap';
 import HeroVideoBackground from './components/HeroVideoBackground';
 import BodyVideoBackground from './components/BodyVideoBackground';
 import AudioToggle from './components/AudioToggle';
@@ -22,6 +23,7 @@ export default function App() {
   useEffect(() => { const onScroll = () => { const h = document.documentElement.scrollHeight - window.innerHeight; setScrollPct(h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0); }; window.addEventListener('scroll', onScroll, { passive: true }); const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActiveNav(e.target.id); }), { rootMargin: '-40% 0px -50% 0px' }); ['home','about','explorer','specifications','contact'].forEach((id) => { const n = document.getElementById(id); if (n) io.observe(n); }); return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); }; }, []);
   const [hasCustomModel, setHasCustomModel] = useState(false);
   useEffect(() => { fetch('/models/aerovex-drone.glb', { method: 'HEAD' }).then((r) => { if (r.ok && !r.headers.get('content-type')?.includes('text/html')) setHasCustomModel(true); }).catch(() => {}); }, []);
+  useAerovexGsap(activeId);
   const current = UAV_SUBSYSTEMS.find((s) => s.id === activeId) || UAV_SUBSYSTEMS[0];
 
   useEffect(() => {
@@ -113,6 +115,8 @@ export default function App() {
           <div><span className="mono-label">01 // ABOUT AEROVEX</span><h2 className="section-title">Bridging UAV Systems &amp; Real-Time 3D Visualization.</h2></div>
           <p className="section-lead">AEROVEX replaces static 2D hardware tables with an interactive browser-native 3D platform so evaluators and students can inspect how flight controllers, ESCs, BLDC motors, sensors, and power distribution operate together.</p>
         </div>
+      
+        <div className="container"><div className="about-metrics"><div className="metric-cell"><div className="metric-num count-up" data-target="9" data-pad="2">09</div><div className="metric-label">Mapped UAV Subsystems</div></div><div className="metric-cell"><div className="metric-num count-up" data-target="360" data-suffix=" DEG">360 DEG</div><div className="metric-label">Interactive 3D Orbit</div></div><div className="metric-cell"><div className="metric-num count-up" data-target="60" data-suffix=" FPS">60 FPS</div><div className="metric-label">WebGL2 Render Target</div></div><div className="metric-cell"><div className="metric-num count-up" data-target="3" data-pad="2">03</div><div className="metric-label">3D Inspection Modes</div></div></div></div>
       </section>
 
       <section id="explorer" className="section-block tech-grid-bg">
@@ -188,6 +192,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
