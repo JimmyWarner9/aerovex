@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 import { ArrowRight, Layers, RotateCcw } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
+import AudioToggle from './components/AudioToggle';
 import { UAV_SUBSYSTEMS } from './data/engineeringData';
 
 export default function App() {
@@ -66,7 +67,7 @@ export default function App() {
             <li><a href="#specifications" className="nav-link">SPECS</a></li>
             <li><a href="#contact" className="nav-link">CONTACT</a></li>
           </ul>
-          <a href="#explorer" className="btn btn-secondary">EXPLORE 3D</a>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}><AudioToggle /><a href="#explorer" className="btn btn-secondary">EXPLORE 3D</a></div>
         </div>
       </header>
 
@@ -180,6 +181,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
