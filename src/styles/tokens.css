@@ -1,0 +1,9 @@
+:root {
+  --bg-void: #080b12; --bg-elevated: #0d121d; --text-primary: #ffffff;
+  --neutral-titanium: #c8d0da; --accent-blue: #368bff; --accent-blue-hover: #529bff;
+  --surface-glass: rgba(13, 18, 29, 0.72); --hairline: rgba(200, 208, 218, 0.14);
+  --hairline-strong: rgba(200, 208, 218, 0.28); --status-success: #22c55e;
+  --status-warning: #f59e0b; --status-error: #ef4444;
+  --font-display: 'Space Grotesk', sans-serif; --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace; --container-max: 1360px; --nav-height: 72px;
+}
