@@ -4,7 +4,7 @@ import { ContactShadows, Environment, Html, Lightformer, OrbitControls, Sparkles
 import gsap from 'gsap';
 import * as THREE from 'three';
 
-function CameraRig({ mode, activeSubsystem, controlsRef, reduced }) {
+function CameraRig({ mode, activeSubsystem, controlsRef, scrollProgressRef, reduced }) {
   const { camera } = useThree();
   useEffect(() => {
     if (mode !== 'explorer' || !activeSubsystem) return;
@@ -23,6 +23,13 @@ function CameraRig({ mode, activeSubsystem, controlsRef, reduced }) {
       });
     }
   }, [mode, activeSubsystem, camera, controlsRef, reduced]);
+  useFrame(() => {
+    if (mode !== 'hero' || reduced || !scrollProgressRef) return;
+    const p = Math.min(scrollProgressRef.current * 4, 1);
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, 3.9 - p * 0.9, 0.06);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, 1.15 + p * 0.45, 0.06);
+    camera.lookAt(0, 0, 0);
+  });
   return null;
 }
 
@@ -55,6 +62,14 @@ function GLBDrone({ url, mode, activeSubsystem, hotspots, onSelectHotspot, reduc
       gsap.to(rpmRef.current, { speed: 24, duration: 1.8, ease: 'power2.out' });
     }
   }, [fittedScene, mode, reduced]);
+
+  useEffect(() => {
+    if (mode !== 'explorer') return;
+    const d = reduced ? 0 : 0.7;
+    if (topRef.current) gsap.to(topRef.current.position, { y: exploded ? 0.55 : 0.18, duration: d, ease: 'power3.out' });
+    if (batRef.current) gsap.to(batRef.current.position, { y: exploded ? -0.58 : -0.2, duration: d, ease: 'power3.out' });
+    armRefs.current.forEach((el, i) => { if (!el) return; gsap.to(el.position, { x: exploded ? arms[i].x * 0.35 : 0, z: exploded ? arms[i].z * 0.35 : 0, duration: d, delay: i * 0.04, ease: 'power3.out' }); });
+  }, [exploded, mode, reduced]);
 
   useFrame((state, delta) => {
     if (reduced) return;
@@ -92,7 +107,18 @@ function GLBDrone({ url, mode, activeSubsystem, hotspots, onSelectHotspot, reduc
 function ProceduralDrone({ mode, activeSubsystem, hotspots, onSelectHotspot, reduced }) {
   const groupRef = useRef();
   const rotorRefs = useRef([]);
+  const armRefs = useRef([]);
+  const topRef = useRef();
+  const batRef = useRef();
   const arms = [[1.1,0.08,0.85,-Math.PI/5],[-1.1,0.08,0.85,Math.PI/5],[1.1,0.08,-0.85,Math.PI/5],[-1.1,0.08,-0.85,-Math.PI/5]];
+  useEffect(() => {
+    if (mode !== 'explorer') return;
+    const d = reduced ? 0 : 0.7;
+    if (topRef.current) gsap.to(topRef.current.position, { y: exploded ? 0.55 : 0.18, duration: d, ease: 'power3.out' });
+    if (batRef.current) gsap.to(batRef.current.position, { y: exploded ? -0.58 : -0.2, duration: d, ease: 'power3.out' });
+    armRefs.current.forEach((el, i) => { if (!el) return; gsap.to(el.position, { x: exploded ? arms[i].x * 0.35 : 0, z: exploded ? arms[i].z * 0.35 : 0, duration: d, delay: i * 0.04, ease: 'power3.out' }); });
+  }, [exploded, mode, reduced]);
+
   useFrame((state, delta) => {
     if (reduced) return;
     if (groupRef.current) groupRef.current.position.y = Math.sin(state.clock.getElapsedTime() * 1.4) * 0.06;
@@ -118,7 +144,7 @@ function ProceduralDrone({ mode, activeSubsystem, hotspots, onSelectHotspot, red
   );
 }
 
-export default function DroneScene({ mode = 'hero', activeSubsystem = null, hotspots = [], onSelectHotspot, hasCustomModel = false }) {
+export default function DroneScene({ mode = 'hero', activeSubsystem = null, hotspots = [], onSelectHotspot, exploded = false, scrollProgressRef = null, hasCustomModel = false }) {
   const controlsRef = useRef();
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
@@ -134,7 +160,7 @@ export default function DroneScene({ mode = 'hero', activeSubsystem = null, hots
       {!reduced && <Sparkles count={30} scale={[8, 4.5, 6]} size={1.25} speed={0.22} opacity={0.3} color="#368BFF" />}
       <gridHelper args={[14, 28, '#1e3a5f', '#101828']} position={[0, -0.93, 0]} />
       <ContactShadows position={[0, -0.92, 0]} opacity={0.58} scale={9} blur={2.4} />
-      <CameraRig mode={mode} activeSubsystem={activeSubsystem} controlsRef={controlsRef} reduced={reduced} />
+      <CameraRig mode={mode} activeSubsystem={activeSubsystem} controlsRef={controlsRef} scrollProgressRef={scrollProgressRef} reduced={reduced} />
       <Suspense fallback={null}>
         {hasCustomModel ? (
           <GLBDrone url="/models/aerovex-drone.glb" mode={mode} activeSubsystem={activeSubsystem} hotspots={hotspots} onSelectHotspot={onSelectHotspot} reduced={reduced} />
@@ -146,3 +172,4 @@ export default function DroneScene({ mode = 'hero', activeSubsystem = null, hots
     </Canvas>
   );
 }
+

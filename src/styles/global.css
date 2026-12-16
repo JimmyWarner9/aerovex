@@ -54,3 +54,8 @@ body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65
 .hero-line-mask { display: block; overflow: hidden; }
 .hero-line-inner { display: block; will-change: transform; }
 .hero-viewport-reveal { will-change: clip-path, transform; }
+.hotspot-chip.active { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(54,139,255,0.16); }
+@keyframes gridPan { from { background-position: 0 0; } to { background-position: 64px 64px; } }
+.tech-grid-bg { animation: gridPan 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .tech-grid-bg { animation: none; } }
+@media (max-width: 960px) { .hero-grid { display: flex; flex-direction: column-reverse; gap: 1.5rem; } .hero-section .viewport-slot { min-height: 280px; } }

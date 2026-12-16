@@ -1,12 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowRight, RotateCcw } from 'lucide-react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+import { ArrowRight, Layers, RotateCcw } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
 import { UAV_SUBSYSTEMS } from './data/engineeringData';
 
 export default function App() {
   const heroRef = useRef(null);
   const spotRef = useRef(null);
+  const scrollProgressRef = useRef(0);
+  const [exploded, setExploded] = useState(false);
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
   const [sent, setSent] = useState(false);
   const [hasCustomModel, setHasCustomModel] = useState(false);
@@ -18,6 +22,7 @@ export default function App() {
     if (reduced) return;
 
     const ctx = gsap.context(() => {
+      ScrollTrigger.create({ trigger: document.documentElement, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { scrollProgressRef.current = s.progress; } });
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       tl.from('.hero-frame-line.h-top, .hero-frame-line.h-bot', { scaleX: 0, duration: 1.0, stagger: 0.1 }, 0)
         .from('.hero-frame-line.v-left, .hero-frame-line.v-right', { scaleY: 0, duration: 1.0, stagger: 0.1 }, 0.05)
@@ -89,7 +94,7 @@ export default function App() {
           </div>
           <div className="viewport-slot hero-viewport-reveal">
             <div className="viewport-hud-bar">{hasCustomModel ? <span className="mono-label">CAD GLB // LIVE 3D MODEL</span> : <span className="status-tag">REAL-TIME WEBGL2 // DIGITAL TWIN</span>}</div>
-            <div className="canvas-stage"><DroneScene mode="hero" hasCustomModel={hasCustomModel} /></div>
+            <div className="canvas-stage"><DroneScene mode="hero" scrollProgressRef={scrollProgressRef} hasCustomModel={hasCustomModel} /></div>
             <div className="viewport-hud-bar"><span>MOVE CURSOR FOR PARALLAX</span><span>WEBGL2 LIVE</span></div>
           </div>
         </div>
@@ -110,9 +115,9 @@ export default function App() {
             <div className="viewport-slot">
               <div className="viewport-hud-bar">
                 <span className="status-tag">360 ORBIT // DRAG &amp; ZOOM</span>
-                <button type="button" className="hotspot-chip" onClick={() => setActiveId('fc')}><RotateCcw size={12} /> RESET</button>
+                <div style={{ display: "flex", gap: "0.45rem" }}><button type="button" className={exploded ? "hotspot-chip active" : "hotspot-chip"} onClick={() => setExploded((v) => !v)}><Layers size={12} /> {exploded ? "ASSEMBLE" : "EXPLODE"}</button><button type="button" className="hotspot-chip" onClick={() => { setExploded(false); setActiveId("fc"); }}><RotateCcw size={12} /> RESET</button></div>
               </div>
-              <div className="canvas-stage"><DroneScene mode="explorer" activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} hasCustomModel={hasCustomModel} /></div>
+              <div className="canvas-stage"><DroneScene mode="explorer" activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} exploded={exploded} hasCustomModel={hasCustomModel} /></div>
               <div className="viewport-hud-bar"><span>CLICK GLOWING NODES ON DRONE</span><span>LOCKED // {current.code}</span></div>
             </div>
             <div className="explorer-panel">
@@ -175,5 +180,6 @@ export default function App() {
     </div>
   );
 }
+
 
 
