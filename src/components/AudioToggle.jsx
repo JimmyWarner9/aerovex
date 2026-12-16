@@ -4,6 +4,7 @@ import { SkipForward, VolumeX } from 'lucide-react';
 const PLAYLIST = [
   { src: '/audio/aerovex-theme.mp3', label: '01' },
   { src: '/audio/aerovex-track2.mp3', label: '02' },
+  { src: '/audio/aerovex-track3.mp3', label: '03' },
 ];
 
 export default function AudioToggle() {
@@ -50,6 +51,7 @@ export default function AudioToggle() {
   useEffect(() => {
     const el = new Audio(PLAYLIST[0].src);
     el.volume = 0;
+    el.preload = 'auto';
     audioRef.current = el;
 
     const onEnded = () => {
@@ -57,20 +59,30 @@ export default function AudioToggle() {
     };
     el.addEventListener('ended', onEnded);
 
+    const cleanupTriggers = () => {
+      window.removeEventListener('click', onTrigger, true);
+      window.removeEventListener('pointerdown', onTrigger, true);
+      window.removeEventListener('touchstart', onTrigger, true);
+      window.removeEventListener('scroll', onTrigger);
+      window.removeEventListener('keydown', onTrigger);
+    };
+
     const onTrigger = async () => {
       if (mutedByUserRef.current || !el.paused) return;
       const ok = await playTrack(trackIdxRef.current);
       if (ok) cleanupTriggers();
     };
-    const cleanupTriggers = () => {
-      window.removeEventListener('scroll', onTrigger);
-      window.removeEventListener('pointerdown', onTrigger);
-      window.removeEventListener('keydown', onTrigger);
-    };
 
-    window.addEventListener('scroll', onTrigger, { passive: true });
-    window.addEventListener('pointerdown', onTrigger, { passive: true });
-    window.addEventListener('keydown', onTrigger, { passive: true });
+    // Try immediate autoplay on page open; if blocked by browser policy, start on first click/tap/scroll
+    playTrack(0).then((ok) => {
+      if (!ok) {
+        window.addEventListener('click', onTrigger, { capture: true, passive: true });
+        window.addEventListener('pointerdown', onTrigger, { capture: true, passive: true });
+        window.addEventListener('touchstart', onTrigger, { capture: true, passive: true });
+        window.addEventListener('scroll', onTrigger, { passive: true });
+        window.addEventListener('keydown', onTrigger, { passive: true });
+      }
+    });
 
     return () => {
       cleanupTriggers();
@@ -114,7 +126,7 @@ export default function AudioToggle() {
         ) : (
           <VolumeX size={14} />
         )}
-        <span>{playing ? `TRK ${PLAYLIST[trackIdx].label}` : 'SOUND OFF'}</span>
+        <span>{playing ? `TRK ${PLAYLIST[trackIdx].label}/03` : 'SOUND OFF'}</span>
       </button>
       <button
         type="button"
