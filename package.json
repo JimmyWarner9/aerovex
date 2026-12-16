@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/JimmyWarner9/aerovex#readme",
   "dependencies": {
-    "@react-three/drei": "^9.122.0",
+    "@react-three/drei": "^9.114.3",
     "@react-three/fiber": "^8.17.10",
     "framer-motion": "^15.0.3",
     "gsap": "^3.15.1",
