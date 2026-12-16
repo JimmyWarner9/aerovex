@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Maximize2, Menu, RotateCcw, X } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
+import FlightBackdrop from './components/FlightBackdrop';
 import { CAPABILITIES, GALLERY_ITEMS, NAV_ITEMS, TECH_PILLARS, UAV_SUBSYSTEMS } from './data/engineeringData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -19,10 +20,11 @@ export default function App() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.hero-stagger', { y: 26, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out' });
+      gsap.from('.hero-stagger', { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' });
+      gsap.fromTo('.hero-drone', { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.15, delay: 0.2, ease: 'power3.out' });
       gsap.utils.toArray('.reveal-block').forEach((el) => {
         gsap.from(el, {
-          y: 32, opacity: 0, duration: 0.7, ease: 'power2.out',
+          y: 36, opacity: 0, duration: 0.75, ease: 'power2.out',
           scrollTrigger: { trigger: el, start: 'top 84%', once: true },
         });
       });
@@ -40,7 +42,8 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} className="app-root">
+      <FlightBackdrop />
       <header className="navbar">
         <div className="container navbar-inner">
           <a href="#home" className="brand-logo">AEROVEX</a>
@@ -75,8 +78,8 @@ export default function App() {
               <a href="#specifications" className="btn btn-secondary">VIEW SPECIFICATIONS</a>
             </div>
           </div>
-          <div className="viewport-slot hero-stagger">
-            <div className="viewport-hud-bar"><span className="status-tag">TEMPORARY 3D PLACEHOLDER - NOT FINAL CAD</span></div>
+          <div className="viewport-slot hero-drone">
+            <div className="viewport-hud-bar"><span className="status-tag live">X-FRAME DIGITAL TWIN // LIVE</span></div>
             <div className="canvas-stage"><DroneScene mode="hero" /></div>
             <div className="viewport-hud-bar"><span>MOVE CURSOR FOR PARALLAX</span><span>WEBGL2 LIVE</span></div>
           </div>

@@ -1,10 +1,15 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg-void); color: var(--text-primary); font-family: var(--font-body); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65; overflow-x: hidden; }
-.tech-grid-bg { background-image: linear-gradient(to right, rgba(200,208,218,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(200,208,218,0.04) 1px, transparent 1px); background-size: 64px 64px; }
+.app-root { position: relative; z-index: 1; }
+.flight-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.flight-backdrop canvas { display: block; width: 100%; height: 100%; }
+.hud-ticks { position: absolute; right: clamp(1rem, 3vw, 2.5rem); top: 38%; display: flex; flex-direction: column; gap: 0.85rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; color: rgba(54, 139, 255, 0.72); }
+.tech-grid-bg { background: transparent; }
 .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
 .mono-label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-blue); }
 .status-tag { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.65rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; border: 1px solid var(--hairline-strong); background: var(--surface-glass); color: var(--status-warning); }
+.status-tag.live { color: var(--status-success); }
 .section-block { position: relative; padding: clamp(4.5rem, 10vh, 8rem) 0; border-top: 1px solid var(--hairline); }
 .section-header { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 3rem; max-width: 760px; }
 .section-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 3.2rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin: 0.5rem 0 0.75rem; }
@@ -69,3 +74,12 @@ body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65
 .form-input { width: 100%; background: var(--bg-elevated); border: 1px solid var(--hairline-strong); padding: 0.85rem; color: #fff; margin-bottom: 0.85rem; font-family: var(--font-body); }
 .footer-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--neutral-titanium); }
 @media (max-width: 960px) { .nav-links, .nav-cta-desktop { display: none; } .mobile-menu-btn { display: inline-flex; } .hero-grid, .two-col-grid, .explorer-shell, .pillars-strip, .tech-grid, .capabilities-grid, .gallery-grid, .spec-row { grid-template-columns: 1fr; } .pillar-cell, .tech-col { border-right: none; border-bottom: 1px solid var(--hairline); } }
+.app-foreground { position: relative; z-index: 1; }
+.tech-grid-bg { background-image: none; background-color: rgba(8, 11, 18, 0.55); }
+.telemetry-bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-moving-grid { position: absolute; inset: -32px; opacity: 0.35; background-image: linear-gradient(to right, rgba(54,139,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(54,139,255,0.12) 1px, transparent 1px); background-size: 64px 64px; }
+.bg-scanline { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(54,139,255,0.75), transparent); box-shadow: 0 0 24px rgba(54,139,255,0.5); }
+.bg-particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hud-tick { position: absolute; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.16em; color: rgba(200,208,218,0.28); }
+.hotspot-chip.active { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(54,139,255,0.16); }
+@media (max-width: 960px) { .hero-grid { display: flex; flex-direction: column-reverse; gap: 1.5rem; } .hero-section .viewport-slot { min-height: 290px; } }
