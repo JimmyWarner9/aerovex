@@ -91,3 +91,11 @@ body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65
 .bg-col-line { width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(200,208,218,0.09) 20%, rgba(200,208,218,0.09) 80%, transparent); }
 .bg-kinetic-word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 3.2vw, 3.5rem); font-family: var(--font-display); font-size: clamp(4.5rem, 15vw, 15rem); font-weight: 700; letter-spacing: 0.08em; color: transparent; -webkit-text-stroke: 1px rgba(200,208,218,0.22); opacity: 0.11; user-select: none; will-change: transform; }
 .bg-word-char { display: inline-block; }
+.bg-orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.22; will-change: transform; }
+.bg-orb-a { width: 46vw; height: 46vw; top: -14vw; right: -8vw; background: radial-gradient(circle, #368bff 0%, transparent 70%); }
+.bg-orb-b { width: 40vw; height: 40vw; bottom: -16vw; left: -10vw; background: radial-gradient(circle, #64748b 0%, transparent 70%); }
+.bg-cursor-spot { position: absolute; top: 0; left: 0; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(54,139,255,0.16) 0%, transparent 65%); filter: blur(28px); will-change: transform; }
+.bg-col-lines { position: absolute; inset: 0; max-width: var(--container-max); margin: 0 auto; display: flex; justify-content: space-between; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+.bg-col-line { width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(200,208,218,0.09) 20%, rgba(200,208,218,0.09) 80%, transparent); }
+.bg-kinetic-word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 3.2vw, 3.5rem); font-family: var(--font-display); font-size: clamp(4.5rem, 15vw, 15rem); font-weight: 700; letter-spacing: 0.08em; color: transparent; -webkit-text-stroke: 1px rgba(200,208,218,0.22); opacity: 0.11; user-select: none; will-change: transform; }
+.bg-word-char { display: inline-block; }
