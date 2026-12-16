@@ -88,7 +88,7 @@ export default function App() {
             </div>
           </div>
           <div className="viewport-slot hero-viewport-reveal">
-            <div className="viewport-hud-bar">{hasCustomModel ? <span className="mono-label">CAD GLB // LIVE 3D MODEL</span> : <span className="status-tag">TEMPORARY 3D PLACEHOLDER - NOT FINAL CAD</span>}</div>
+            <div className="viewport-hud-bar">{hasCustomModel ? <span className="mono-label">CAD GLB // LIVE 3D MODEL</span> : <span className="status-tag">REAL-TIME WEBGL2 // DIGITAL TWIN</span>}</div>
             <div className="canvas-stage"><DroneScene mode="hero" hasCustomModel={hasCustomModel} /></div>
             <div className="viewport-hud-bar"><span>MOVE CURSOR FOR PARALLAX</span><span>WEBGL2 LIVE</span></div>
           </div>
@@ -175,4 +175,5 @@ export default function App() {
     </div>
   );
 }
+
 
