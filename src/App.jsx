@@ -35,8 +35,7 @@ export default function App() {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       tl.from('.hero-frame-line.h-top, .hero-frame-line.h-bot', { scaleX: 0, duration: 1.0, stagger: 0.1 }, 0)
         .from('.hero-frame-line.v-left, .hero-frame-line.v-right', { scaleY: 0, duration: 1.0, stagger: 0.1 }, 0.05)
-        .from('.hero-kicker', { y: 18, opacity: 0, duration: 0.65 }, 0.15)
-        .from('.hero-line-inner', { yPercent: 110, duration: 0.95, stagger: 0.12 }, 0.2)
+                .from('.hero-line-inner', { yPercent: 110, duration: 0.95, stagger: 0.12 }, 0.2)
         .from('.hero-copy-fade', { y: 20, opacity: 0, duration: 0.75, stagger: 0.1 }, 0.45)
         .fromTo(
           '.hero-viewport-reveal',
@@ -175,7 +174,7 @@ export default function App() {
 
       <footer id="contact" className="section-block tech-grid-bg">
         <div className="container two-col-grid">
-          <div><span className="mono-label">04 // PROJECT CONTACT</span><h2 className="section-title">Connect With AEROVEX.</h2><p className="section-lead">Next-Generation Autonomous UAV Platform ? engineering inquiry &amp; documentation portal.</p></div>
+          <div><span className="mono-label">04 // PROJECT CONTACT</span><h2 className="section-title">Connect With AEROVEX.</h2><p className="section-lead">Next-Generation Autonomous UAV Platform - engineering inquiry &amp; documentation portal.</p></div>
           <div>
             {sent ? <div className="grid-card"><span className="mono-label" style={{ color: 'var(--status-success)' }}>INQUIRY LOGGED</span><p style={{ marginTop: '0.6rem', color: 'var(--neutral-titanium)' }}>Thank you for contacting the AEROVEX team.</p></div> : (
               <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
@@ -191,6 +190,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
