@@ -9,6 +9,8 @@ export default function App() {
   const spotRef = useRef(null);
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
   const [sent, setSent] = useState(false);
+  const [hasCustomModel, setHasCustomModel] = useState(false);
+  useEffect(() => { fetch('/models/aerovex-drone.glb', { method: 'HEAD' }).then((r) => { if (r.ok && !r.headers.get('content-type')?.includes('text/html')) setHasCustomModel(true); }).catch(() => {}); }, []);
   const current = UAV_SUBSYSTEMS.find((s) => s.id === activeId) || UAV_SUBSYSTEMS[0];
 
   useEffect(() => {
@@ -86,8 +88,8 @@ export default function App() {
             </div>
           </div>
           <div className="viewport-slot hero-viewport-reveal">
-            <div className="viewport-hud-bar"><span className="status-tag">TEMPORARY 3D PLACEHOLDER - NOT FINAL CAD</span></div>
-            <div className="canvas-stage"><DroneScene mode="hero" /></div>
+            <div className="viewport-hud-bar">{hasCustomModel ? <span className="mono-label">CAD GLB // LIVE 3D MODEL</span> : <span className="status-tag">TEMPORARY 3D PLACEHOLDER - NOT FINAL CAD</span>}</div>
+            <div className="canvas-stage"><DroneScene mode="hero" hasCustomModel={hasCustomModel} /></div>
             <div className="viewport-hud-bar"><span>MOVE CURSOR FOR PARALLAX</span><span>WEBGL2 LIVE</span></div>
           </div>
         </div>
@@ -110,7 +112,7 @@ export default function App() {
                 <span className="status-tag">360 ORBIT // DRAG &amp; ZOOM</span>
                 <button type="button" className="hotspot-chip" onClick={() => setActiveId('fc')}><RotateCcw size={12} /> RESET</button>
               </div>
-              <div className="canvas-stage"><DroneScene mode="explorer" activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} /></div>
+              <div className="canvas-stage"><DroneScene mode="explorer" activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} hasCustomModel={hasCustomModel} /></div>
               <div className="viewport-hud-bar"><span>CLICK GLOWING NODES ON DRONE</span><span>LOCKED // {current.code}</span></div>
             </div>
             <div className="explorer-panel">
@@ -173,3 +175,4 @@ export default function App() {
     </div>
   );
 }
+
