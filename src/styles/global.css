@@ -59,3 +59,5 @@ body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65
 .tech-grid-bg { animation: gridPan 14s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .tech-grid-bg { animation: none; } }
 @media (max-width: 960px) { .hero-grid { display: flex; flex-direction: column-reverse; gap: 1.5rem; } .hero-section .viewport-slot { min-height: 280px; } }
+.hotspot-chip.active { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(54,139,255,0.16); }
+@media (max-width: 960px) { .hero-grid { display: flex; flex-direction: column-reverse; gap: 1.5rem; } .hero-section .viewport-slot { min-height: 280px; } }

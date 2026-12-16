@@ -71,6 +71,14 @@ function GLBDrone({ url, mode, activeSubsystem, hotspots, onSelectHotspot, reduc
     armRefs.current.forEach((el, i) => { if (!el) return; gsap.to(el.position, { x: exploded ? arms[i].x * 0.35 : 0, z: exploded ? arms[i].z * 0.35 : 0, duration: d, delay: i * 0.04, ease: 'power3.out' }); });
   }, [exploded, mode, reduced]);
 
+  useEffect(() => {
+    if (mode !== 'explorer') return;
+    const d = reduced ? 0 : 0.7;
+    if (topRef.current) gsap.to(topRef.current.position, { y: exploded ? 0.55 : 0.18, duration: d, ease: 'power3.out' });
+    if (batRef.current) gsap.to(batRef.current.position, { y: exploded ? -0.58 : -0.2, duration: d, ease: 'power3.out' });
+    armRefs.current.forEach((el, i) => { if (!el) return; gsap.to(el.position, { x: exploded ? arms[i].x * 0.35 : 0, z: exploded ? arms[i].z * 0.35 : 0, duration: d, delay: i * 0.04, ease: 'power3.out' }); });
+  }, [exploded, mode, reduced]);
+
   useFrame((state, delta) => {
     if (reduced) return;
     const t = state.clock.getElapsedTime();
@@ -111,6 +119,14 @@ function ProceduralDrone({ mode, activeSubsystem, hotspots, onSelectHotspot, red
   const topRef = useRef();
   const batRef = useRef();
   const arms = [[1.1,0.08,0.85,-Math.PI/5],[-1.1,0.08,0.85,Math.PI/5],[1.1,0.08,-0.85,Math.PI/5],[-1.1,0.08,-0.85,-Math.PI/5]];
+  useEffect(() => {
+    if (mode !== 'explorer') return;
+    const d = reduced ? 0 : 0.7;
+    if (topRef.current) gsap.to(topRef.current.position, { y: exploded ? 0.55 : 0.18, duration: d, ease: 'power3.out' });
+    if (batRef.current) gsap.to(batRef.current.position, { y: exploded ? -0.58 : -0.2, duration: d, ease: 'power3.out' });
+    armRefs.current.forEach((el, i) => { if (!el) return; gsap.to(el.position, { x: exploded ? arms[i].x * 0.35 : 0, z: exploded ? arms[i].z * 0.35 : 0, duration: d, delay: i * 0.04, ease: 'power3.out' }); });
+  }, [exploded, mode, reduced]);
+
   useEffect(() => {
     if (mode !== 'explorer') return;
     const d = reduced ? 0 : 0.7;
@@ -172,4 +188,5 @@ export default function DroneScene({ mode = 'hero', activeSubsystem = null, hots
     </Canvas>
   );
 }
+
 

@@ -9,8 +9,8 @@ import { UAV_SUBSYSTEMS } from './data/engineeringData';
 export default function App() {
   const heroRef = useRef(null);
   const spotRef = useRef(null);
-  const scrollProgressRef = useRef(0);
   const [exploded, setExploded] = useState(false);
+  const scrollProgressRef = useRef(0);
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
   const [sent, setSent] = useState(false);
   const [hasCustomModel, setHasCustomModel] = useState(false);
@@ -180,6 +180,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
