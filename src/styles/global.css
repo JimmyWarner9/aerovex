@@ -64,3 +64,5 @@ body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65
 .hero-video-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .hero-video-el { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; opacity: 0; will-change: transform, opacity; filter: saturate(0.85) contrast(1.08); }
 .hero-video-vignette { position: absolute; inset: 0; background: radial-gradient(circle at 65% 45%, rgba(8,11,18,0.18) 0%, rgba(8,11,18,0.72) 78%), linear-gradient(to bottom, rgba(8,11,18,0.35) 0%, rgba(8,11,18,0.1) 55%, #080b12 100%); }
+.hero-video-el { filter: brightness(1.35) saturate(1.15) contrast(1.12) !important; }
+.hero-video-vignette { background: radial-gradient(circle at 65% 45%, rgba(8,11,18,0.08) 0%, rgba(8,11,18,0.48) 80%), linear-gradient(to bottom, rgba(8,11,18,0.22) 0%, rgba(8,11,18,0.05) 55%, #080b12 100%) !important; }

@@ -20,7 +20,7 @@ export default function HeroVideoBackground() {
     if (!hasVideo || !videoRef.current) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      gsap.set(videoRef.current, { opacity: 0.35, scale: 1.04 });
+      gsap.set(videoRef.current, { opacity: 0.72, scale: 1.04 });
       return;
     }
 
@@ -28,7 +28,7 @@ export default function HeroVideoBackground() {
       gsap.fromTo(
         videoRef.current,
         { scale: 1.18, opacity: 0 },
-        { scale: 1.06, opacity: 0.38, duration: 1.6, ease: 'power3.out' }
+        { scale: 1.06, opacity: 0.72, duration: 1.6, ease: 'power3.out' }
       );
     }, wrapRef);
 
@@ -69,3 +69,4 @@ export default function HeroVideoBackground() {
     </div>
   );
 }
+

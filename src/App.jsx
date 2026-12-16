@@ -73,7 +73,7 @@ export default function App() {
       </header>
 
       <section id="home" ref={heroRef} className="hero-section tech-grid-bg">
-        <div className="hero-stage-bg" aria-hidden="true">`n          <HeroVideoBackground />
+        <div className="hero-stage-bg" aria-hidden="true"><HeroVideoBackground />
           <div ref={spotRef} className="hero-spotlight" />
           <span className="hero-frame-line h-top" />
           <span className="hero-frame-line h-bot" />
@@ -182,6 +182,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
