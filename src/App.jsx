@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
-import { ArrowRight, Layers, RotateCcw } from 'lucide-react';
+import { ArrowRight, Layers, Menu, RotateCcw, X } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
 import HeroVideoBackground from './components/HeroVideoBackground';
 import AudioToggle from './components/AudioToggle';
@@ -15,6 +15,10 @@ export default function App() {
   const scrollProgressRef = useRef(0);
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
   const [sent, setSent] = useState(false);
+  const [activeNav, setActiveNav] = useState('home');
+  const [scrollPct, setScrollPct] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { const onScroll = () => { const h = document.documentElement.scrollHeight - window.innerHeight; setScrollPct(h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0); }; window.addEventListener('scroll', onScroll, { passive: true }); const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActiveNav(e.target.id); }), { rootMargin: '-40% 0px -50% 0px' }); ['home','about','explorer','specifications','contact'].forEach((id) => { const n = document.getElementById(id); if (n) io.observe(n); }); return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); }; }, []);
   const [hasCustomModel, setHasCustomModel] = useState(false);
   useEffect(() => { fetch('/models/aerovex-drone.glb', { method: 'HEAD' }).then((r) => { if (r.ok && !r.headers.get('content-type')?.includes('text/html')) setHasCustomModel(true); }).catch(() => {}); }, []);
   const current = UAV_SUBSYSTEMS.find((s) => s.id === activeId) || UAV_SUBSYSTEMS[0];
@@ -62,15 +66,15 @@ export default function App() {
         <div className="container navbar-inner">
           <a href="#home" className="brand-logo">AEROVEX</a>
           <ul className="nav-links">
-            <li><a href="#home" className="nav-link">HOME</a></li>
-            <li><a href="#about" className="nav-link">ABOUT</a></li>
-            <li><a href="#explorer" className="nav-link">3D EXPLORER</a></li>
-            <li><a href="#specifications" className="nav-link">SPECS</a></li>
-            <li><a href="#contact" className="nav-link">CONTACT</a></li>
+            <li><a href="#home" className={activeNav === "home" ? "nav-link active" : "nav-link"}>HOME</a></li>
+            <li><a href="#about" className={activeNav === "about" ? "nav-link active" : "nav-link"}>ABOUT</a></li>
+            <li><a href="#explorer" className={activeNav === "explorer" ? "nav-link active" : "nav-link"}>3D EXPLORER</a></li>
+            <li><a href="#specifications" className={activeNav === "specifications" ? "nav-link active" : "nav-link"}>SPECS</a></li>
+            <li><a href="#contact" className={activeNav === "contact" ? "nav-link active" : "nav-link"}>CONTACT</a></li>
           </ul>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}><AudioToggle /><a href="#explorer" className="btn btn-secondary">EXPLORE 3D</a></div>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}><AudioToggle /><a href="#explorer" className="btn btn-secondary nav-cta-hide">EXPLORE 3D</a><button type="button" className="nav-menu-btn" onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">{menuOpen ? <X size={16} /> : <Menu size={16} />}</button></div>
         </div>
-      </header>
+      <div className="nav-progress" style={{ width: `${scrollPct}%` }} /></header>{menuOpen && (<div className="nav-mobile-drawer">{[["home","HOME"],["about","ABOUT"],["explorer","3D EXPLORER"],["specifications","SPECS"],["contact","CONTACT"]].map(([id, lbl]) => (<a key={id} href={`#${id}`} className={activeNav === id ? "nav-link active" : "nav-link"} onClick={() => setMenuOpen(false)}>{lbl}</a>))}</div>)}
 
       <section id="home" ref={heroRef} className="hero-section tech-grid-bg">
         <div className="hero-stage-bg" aria-hidden="true"><HeroVideoBackground />
@@ -182,6 +186,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
