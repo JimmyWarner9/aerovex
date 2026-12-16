@@ -5,6 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 import { ArrowRight, Layers, Menu, RotateCcw, X } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
 import HeroVideoBackground from './components/HeroVideoBackground';
+import BodyVideoBackground from './components/BodyVideoBackground';
 import AudioToggle from './components/AudioToggle';
 import { UAV_SUBSYSTEMS } from './data/engineeringData';
 
@@ -62,6 +63,7 @@ export default function App() {
 
   return (
     <div>
+      <BodyVideoBackground />
       <header className="navbar">
         <div className="container navbar-inner">
           <a href="#home" className="brand-logo">AEROVEX</a>
@@ -186,6 +188,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
