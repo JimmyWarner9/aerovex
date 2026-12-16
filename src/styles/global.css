@@ -99,3 +99,5 @@ body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65
 .bg-col-line { width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(200,208,218,0.09) 20%, rgba(200,208,218,0.09) 80%, transparent); }
 .bg-kinetic-word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 3.2vw, 3.5rem); font-family: var(--font-display); font-size: clamp(4.5rem, 15vw, 15rem); font-weight: 700; letter-spacing: 0.08em; color: transparent; -webkit-text-stroke: 1px rgba(200,208,218,0.22); opacity: 0.11; user-select: none; will-change: transform; }
 .bg-word-char { display: inline-block; }
+.telemetry-bg-layer { display: none !important; }
+.tech-grid-bg { background-color: #080b12 !important; background-image: none !important; }
