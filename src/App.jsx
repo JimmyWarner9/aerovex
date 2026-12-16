@@ -175,7 +175,7 @@ export default function App() {
 
       <footer id="contact" className="section-block tech-grid-bg">
         <div className="container two-col-grid">
-          <div><span className="mono-label">04 // PROJECT CONTACT</span><h2 className="section-title">Connect With AEROVEX.</h2><p className="section-lead">Computer Engineering Final Year Project inquiry &amp; documentation portal.</p></div>
+          <div><span className="mono-label">04 // PROJECT CONTACT</span><h2 className="section-title">Connect With AEROVEX.</h2><p className="section-lead">Next-Generation Autonomous UAV Platform ? engineering inquiry &amp; documentation portal.</p></div>
           <div>
             {sent ? <div className="grid-card"><span className="mono-label" style={{ color: 'var(--status-success)' }}>INQUIRY LOGGED</span><p style={{ marginTop: '0.6rem', color: 'var(--neutral-titanium)' }}>Thank you for contacting the AEROVEX team.</p></div> : (
               <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
@@ -191,6 +191,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
