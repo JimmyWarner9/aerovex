@@ -91,8 +91,7 @@ export default function App() {
 
         <div className="container hero-grid">
           <div>
-            <span className="mono-label hero-kicker" style={{ display: 'inline-block' }}>AEROVEX // COMPUTER ENGINEERING FYP</span>
-            <h1 className="hero-title">
+                        <h1 className="hero-title">
               <span className="hero-line-mask"><span className="hero-line-inner">ENGINEERING THE</span></span>
               <span className="hero-line-mask"><span className="hero-line-inner">FUTURE OF FLIGHT.</span></span>
             </h1>
@@ -192,6 +191,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
