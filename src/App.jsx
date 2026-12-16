@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 import { ArrowRight, Layers, RotateCcw } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
+import HeroVideoBackground from './components/HeroVideoBackground';
 import AudioToggle from './components/AudioToggle';
 import { UAV_SUBSYSTEMS } from './data/engineeringData';
 
@@ -72,7 +73,7 @@ export default function App() {
       </header>
 
       <section id="home" ref={heroRef} className="hero-section tech-grid-bg">
-        <div className="hero-stage-bg" aria-hidden="true">
+        <div className="hero-stage-bg" aria-hidden="true">`n          <HeroVideoBackground />
           <div ref={spotRef} className="hero-spotlight" />
           <span className="hero-frame-line h-top" />
           <span className="hero-frame-line h-bot" />
@@ -181,6 +182,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
