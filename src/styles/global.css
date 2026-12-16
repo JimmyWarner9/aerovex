@@ -42,3 +42,15 @@ body { background: var(--bg-void); color: var(--text-primary); line-height: 1.65
 .grid-card { border: 1px solid var(--hairline); padding: 1.75rem; background: var(--bg-elevated); }
 .form-input { width: 100%; background: var(--bg-elevated); border: 1px solid var(--hairline-strong); padding: 0.85rem; color: #fff; margin-bottom: 0.85rem; }
 @media (max-width: 960px) { .nav-links { display: none; } .hero-grid, .two-col-grid, .explorer-shell, .grid-3, .spec-row { grid-template-columns: 1fr; } }
+.hero-section { position: relative; overflow: hidden; }
+.hero-stage-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.hero-spotlight { position: absolute; top: 50%; left: 55%; width: 680px; height: 680px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(54,139,255,0.22) 0%, rgba(54,139,255,0.05) 45%, transparent 70%); filter: blur(40px); will-change: transform; }
+.hero-frame-line { position: absolute; background: rgba(200,208,218,0.14); }
+.hero-frame-line.h-top { top: calc(var(--nav-height) + 1.25rem); left: 3%; right: 3%; height: 1px; transform-origin: left center; }
+.hero-frame-line.h-bot { bottom: 1.5rem; left: 3%; right: 3%; height: 1px; transform-origin: right center; }
+.hero-frame-line.v-left { top: var(--nav-height); bottom: 0; left: 3%; width: 1px; transform-origin: top center; }
+.hero-frame-line.v-right { top: var(--nav-height); bottom: 0; right: 3%; width: 1px; transform-origin: bottom center; }
+.hero-grid { position: relative; z-index: 2; }
+.hero-line-mask { display: block; overflow: hidden; }
+.hero-line-inner { display: block; will-change: transform; }
+.hero-viewport-reveal { will-change: clip-path, transform; }

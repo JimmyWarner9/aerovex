@@ -1,12 +1,51 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import DroneScene from './components/canvas/DroneScene';
 import { UAV_SUBSYSTEMS } from './data/engineeringData';
 
 export default function App() {
+  const heroRef = useRef(null);
+  const spotRef = useRef(null);
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
   const [sent, setSent] = useState(false);
   const current = UAV_SUBSYSTEMS.find((s) => s.id === activeId) || UAV_SUBSYSTEMS[0];
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      tl.from('.hero-frame-line.h-top, .hero-frame-line.h-bot', { scaleX: 0, duration: 1.0, stagger: 0.1 }, 0)
+        .from('.hero-frame-line.v-left, .hero-frame-line.v-right', { scaleY: 0, duration: 1.0, stagger: 0.1 }, 0.05)
+        .from('.hero-kicker', { y: 18, opacity: 0, duration: 0.65 }, 0.15)
+        .from('.hero-line-inner', { yPercent: 110, duration: 0.95, stagger: 0.12 }, 0.2)
+        .from('.hero-copy-fade', { y: 20, opacity: 0, duration: 0.75, stagger: 0.1 }, 0.45)
+        .fromTo(
+          '.hero-viewport-reveal',
+          { clipPath: 'inset(100% 0% 0% 0%)', scale: 0.96, opacity: 0.4 },
+          { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, opacity: 1, duration: 1.1, ease: 'power3.inOut' },
+          0.25
+        );
+    }, heroRef);
+
+    const xTo = gsap.quickTo(spotRef.current, 'x', { duration: 0.85, ease: 'power3.out' });
+    const yTo = gsap.quickTo(spotRef.current, 'y', { duration: 0.85, ease: 'power3.out' });
+    const onMove = (e) => {
+      if (!heroRef.current) return;
+      const rect = heroRef.current.getBoundingClientRect();
+      if (e.clientY > rect.bottom) return;
+      xTo((e.clientX / rect.width - 0.5) * 140);
+      yTo((e.clientY / rect.height - 0.5) * 110);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+
+    return () => {
+      ctx.revert();
+      window.removeEventListener('pointermove', onMove);
+    };
+  }, []);
 
   return (
     <div>
@@ -24,18 +63,29 @@ export default function App() {
         </div>
       </header>
 
-      <section id="home" className="hero-section tech-grid-bg">
+      <section id="home" ref={heroRef} className="hero-section tech-grid-bg">
+        <div className="hero-stage-bg" aria-hidden="true">
+          <div ref={spotRef} className="hero-spotlight" />
+          <span className="hero-frame-line h-top" />
+          <span className="hero-frame-line h-bot" />
+          <span className="hero-frame-line v-left" />
+          <span className="hero-frame-line v-right" />
+        </div>
+
         <div className="container hero-grid">
           <div>
-            <span className="mono-label">AEROVEX // COMPUTER ENGINEERING FYP</span>
-            <h1 className="hero-title">ENGINEERING THE<br />FUTURE OF FLIGHT.</h1>
-            <p className="section-lead">An interactive 3D drone technology platform presenting UAV system architecture, embedded avionics, power distribution, and flight engineering principles.</p>
-            <div className="hero-actions">
+            <span className="mono-label hero-kicker" style={{ display: 'inline-block' }}>AEROVEX // COMPUTER ENGINEERING FYP</span>
+            <h1 className="hero-title">
+              <span className="hero-line-mask"><span className="hero-line-inner">ENGINEERING THE</span></span>
+              <span className="hero-line-mask"><span className="hero-line-inner">FUTURE OF FLIGHT.</span></span>
+            </h1>
+            <p className="section-lead hero-copy-fade">An interactive 3D drone technology platform presenting UAV system architecture, embedded avionics, power distribution, and flight engineering principles.</p>
+            <div className="hero-actions hero-copy-fade">
               <a href="#explorer" className="btn btn-primary">EXPLORE 3D MODEL <ArrowRight size={15} /></a>
               <a href="#specifications" className="btn btn-secondary">VIEW SPECIFICATIONS</a>
             </div>
           </div>
-          <div className="viewport-slot">
+          <div className="viewport-slot hero-viewport-reveal">
             <div className="viewport-hud-bar"><span className="status-tag">TEMPORARY 3D PLACEHOLDER - NOT FINAL CAD</span></div>
             <div className="canvas-stage"><DroneScene mode="hero" /></div>
             <div className="viewport-hud-bar"><span>MOVE CURSOR FOR PARALLAX</span><span>WEBGL2 LIVE</span></div>
