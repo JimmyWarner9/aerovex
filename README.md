@@ -52,7 +52,7 @@ Subsystem metadata is defined in `src/data/engineeringData.js`. Each entry inclu
 
 ### Prerequisites
 
-- Node.js 20 or later
+- Node.js 22.12.0 or newer, or Node.js 20.x starting at 20.19.0 (required by Vite and its React plugin)
 - npm
 
 ### Installation
