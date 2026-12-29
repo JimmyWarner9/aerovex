@@ -99,13 +99,21 @@ src/
 
 ## Custom 3D model
 
-Place a supported GLB or GLTF-compatible drone asset at:
+To replace the bundled drone, export your model as a binary glTF file (`.glb`) and overwrite this file:
 
 ```text
 public/models/aerovex-drone.glb
 ```
 
-The application checks for this file at runtime and uses it instead of the built-in procedural drone model. The scene automatically centers and scales the model.
+Reload the page after replacing the model. The scene centers and scales the custom model automatically.
+
+### Troubleshooting the default drone
+
+If the procedural drone still appears, open the browser’s Network panel, reload, and inspect the `HEAD` request to `/models/aerovex-drone.glb`. The app selects the custom model only when this request succeeds with a 2xx status and the response is not HTML.
+
+- **404:** Check the filename and capitalization. For a production build, confirm that `dist/models/aerovex-drone.glb` exists.
+- **200 with `text/html`:** Check whether the host is serving `index.html` for the asset path. Serve static files before applying a catch-all route.
+- **405:** Configure the host to allow `HEAD` as well as `GET` for static assets.
 
 ## Deployment
 
