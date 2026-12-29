@@ -1,23 +1,32 @@
 # AEROVEX
 
-**Engineering the future of flight.**
+Explore a quadcopter in 3D and trace how nine subsystems work together. Rotate the model, select a component, and see which signals it receives and what it sends back.
 
-AEROVEX is an interactive UAV engineering experience built for inspecting drone architecture in real time. It combines a browser-native 3D digital twin, subsystem signal-flow information, animated technical visuals, and responsive engineering specifications in a focused dark-interface experience.
+**[Open the live demo](https://aerovex-eight.vercel.app/)** · [Run locally](#getting-started) · [Use your own model](#custom-3d-model)
 
-[Live demo](https://aerovex-eight.vercel.app)
+[![Orbiting the quadcopter with the flight controller selected and its inputs and outputs visible](docs/media/orbit.webp)](https://aerovex-eight.vercel.app/)
 
-## Highlights
+## Follow a motor command
 
-- Interactive hero with a real-time WebGL 3D drone
-- 360-degree orbit and zoom controls
-- Exploded and assembled inspection modes
-- Nine selectable UAV subsystems with inputs and outputs
-- Automatic camera focus for the selected subsystem
-- Animated background video, GSAP transitions, and scroll progress
-- Audio track controls with multiple theme options
-- Responsive navigation and mobile layout
-- Reduced-motion support
-- Custom GLB model support through `public/models/aerovex-drone.glb`
+What connects a change in tilt to a spinning propeller? Open **3D Explorer** and select these entries from the list or the glowing markers. Drag to orbit and scroll to zoom.
+
+1. **IMU Sensors (SUB-07)** measure acceleration and angular velocity.
+2. **Flight Controller (SUB-01)** uses those measurements to compute motor commands.
+3. **Electronic Speed Controller (SUB-03)** receives a DShot command from the flight controller and DC power from the power distribution board. The two inputs appear side by side in the panel below.
+4. **Brushless DC Motors (SUB-02)** turn the controller’s three-phase output into torque. **Propellers (SUB-04)** turn that rotation into thrust.
+
+![Electronic speed controller selected, with PDB power and DShot inputs on the left and three-phase motor output on the right](docs/media/speed-controller.jpg)
+
+Select **Reset** to return to the flight controller. The explorer illustrates system architecture. The values shown are design information, not live telemetry.
+
+<details>
+<summary>View the landing page and display controls</summary>
+
+![Aerovex landing page with a rotating drone, sound controls and the Explore 3D Model button](docs/media/overview.jpg)
+
+The landing page includes animated backgrounds, optional audio, and reduced-motion support. The explorer loads the bundled GLB by default. The **Explode** and **Assemble** controls move parts of the procedural fallback model only.
+
+</details>
 
 ## 3D subsystem explorer
 
