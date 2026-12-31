@@ -18,7 +18,25 @@ export default function App() {
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
   const [activeNav, setActiveNav] = useState('home');
   const [scrollPct, setScrollPct] = useState(0);
+  const menuButton = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const mobile = window.matchMedia('(max-width: 960px)');
+    const onResize = () => { if (!mobile.matches) setMenuOpen(false); };
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    mobile.addEventListener('change', onResize);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      mobile.removeEventListener('change', onResize);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
   useEffect(() => { const onScroll = () => { const h = document.documentElement.scrollHeight - window.innerHeight; setScrollPct(h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0); }; window.addEventListener('scroll', onScroll, { passive: true }); const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActiveNav(e.target.id); }), { rootMargin: '-40% 0px -50% 0px' }); ['home','about','explorer','specifications','contact'].forEach((id) => { const n = document.getElementById(id); if (n) io.observe(n); }); return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); }; }, []);
   const [hasCustomModel, setHasCustomModel] = useState(false);
   useEffect(() => { fetch('/models/aerovex-drone.glb', { method: 'HEAD' }).then((r) => { if (r.ok && !r.headers.get('content-type')?.includes('text/html')) setHasCustomModel(true); }).catch(() => {}); }, []);
@@ -66,7 +84,7 @@ export default function App() {
       <BodyVideoBackground />
       <header className="navbar">
         <div className="container navbar-inner">
-          <a href="#home" className="brand-logo">AEROVEX</a>
+          <a href="#home" className="brand-logo" onClick={() => setMenuOpen(false)}>AEROVEX</a>
           <ul className="nav-links">
             <li><a href="#home" className={activeNav === "home" ? "nav-link active" : "nav-link"}>HOME</a></li>
             <li><a href="#about" className={activeNav === "about" ? "nav-link active" : "nav-link"}>ABOUT</a></li>
@@ -74,9 +92,9 @@ export default function App() {
             <li><a href="#specifications" className={activeNav === "specifications" ? "nav-link active" : "nav-link"}>SPECS</a></li>
             <li><a href="#contact" className={activeNav === "contact" ? "nav-link active" : "nav-link"}>CONTACT</a></li>
           </ul>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}><AudioToggle /><a href="#explorer" className="btn btn-secondary nav-cta-hide">EXPLORE 3D</a><button type="button" className="nav-menu-btn" onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">{menuOpen ? <X size={16} /> : <Menu size={16} />}</button></div>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}><AudioToggle /><a href="#explorer" className="btn btn-secondary nav-cta-hide">EXPLORE 3D</a><button type="button" className="nav-menu-btn" ref={menuButton} aria-expanded={menuOpen} aria-controls={menuOpen ? 'mobile-menu' : undefined} onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">{menuOpen ? <X size={16} /> : <Menu size={16} />}</button></div>
         </div>
-      <div className="nav-progress" style={{ width: `${scrollPct}%` }} /></header>{menuOpen && (<div className="nav-mobile-drawer">{[["home","HOME"],["about","ABOUT"],["explorer","3D EXPLORER"],["specifications","SPECS"],["contact","CONTACT"]].map(([id, lbl]) => (<a key={id} href={`#${id}`} className={activeNav === id ? "nav-link active" : "nav-link"} onClick={() => setMenuOpen(false)}>{lbl}</a>))}</div>)}
+      <div className="nav-progress" style={{ width: `${scrollPct}%` }} /></header>{menuOpen && (<div id="mobile-menu" role="navigation" aria-label="Mobile" className="nav-mobile-drawer">{[["home","HOME"],["about","ABOUT"],["explorer","3D EXPLORER"],["specifications","SPECS"],["contact","CONTACT"]].map(([id, lbl]) => (<a key={id} href={`#${id}`} className={activeNav === id ? "nav-link active" : "nav-link"} onClick={() => setMenuOpen(false)}>{lbl}</a>))}</div>)}
 
       <section id="home" ref={heroRef} className="hero-section tech-grid-bg">
         <div className="hero-stage-bg" aria-hidden="true"><HeroVideoBackground />
