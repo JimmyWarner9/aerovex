@@ -58,6 +58,7 @@ export default function App() {
   const heroRef = useRef(null);
   const spotRef = useRef(null);
   const [resetCount, setResetCount] = useState(0);
+  const [viewMode, setViewMode] = useState('studio');
   const [exploded, setExploded] = useState(false);
   const scrollProgressRef = useRef(0);
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
@@ -209,13 +210,21 @@ export default function App() {
         <div className="container">
           <span className="mono-label">02 // INTERACTIVE 3D EXPLORER</span>
           <h2 className="section-title">9-Subsystem Inspection &amp; Signal Flow.</h2>
+          <label className="mono-label" style={{ display: 'block', marginBlock: '1rem' }}>
+            Inspection mode{' '}
+            <select className="hotspot-chip" value={viewMode} onChange={e => setViewMode(e.target.value)}>
+              <option value="studio">Studio</option>
+              <option value="night">Night</option>
+              <option value="wireframe">Wireframe</option>
+            </select>
+          </label>
           <div className="explorer-shell">
             <div className="viewport-slot">
               <div className="viewport-hud-bar">
                 <span className="status-tag">{exploded ? 'EXPLODED SCHEMATIC' : '360 ORBIT // DRAG & ZOOM'}</span>
-                <div style={{ display: "flex", gap: "0.45rem" }}><button type="button" className={exploded ? "hotspot-chip active" : "hotspot-chip"} onClick={() => setExploded((v) => !v)}><Layers size={12} /> {exploded ? "ASSEMBLE" : "EXPLODE"}</button><button type="button" className="hotspot-chip" onClick={() => { setExploded(false); setActiveId("fc"); setResetCount(n => n + 1); }}><RotateCcw size={12} /> RESET</button></div>
+                <div style={{ display: "flex", gap: "0.45rem" }}><button type="button" className={exploded ? "hotspot-chip active" : "hotspot-chip"} onClick={() => setExploded((v) => !v)}><Layers size={12} /> {exploded ? "ASSEMBLE" : "EXPLODE"}</button><button type="button" className="hotspot-chip" onClick={() => { setViewMode("studio"); setExploded(false); setActiveId("fc"); setResetCount(n => n + 1); }}><RotateCcw size={12} /> RESET</button></div>
               </div>
-              <div className="canvas-stage"><DroneScene mode="explorer" resetCount={resetCount} activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} exploded={exploded} hasCustomModel={hasCustomModel && !exploded} /></div>
+              <div className="canvas-stage"><DroneScene mode="explorer" viewMode={viewMode} resetCount={resetCount} activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} exploded={exploded} hasCustomModel={hasCustomModel && !exploded} /></div>
               <div className="viewport-hud-bar"><span>CLICK GLOWING NODES ON DRONE</span><span>LOCKED // {current.code}</span></div>
             </div>
             <div className="explorer-panel">
