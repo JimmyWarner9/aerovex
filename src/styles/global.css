@@ -150,3 +150,16 @@ section, footer { scroll-margin-top: 76px; }
   .viewport-hud-bar { flex-wrap: wrap; }
   .hotspot-chip { min-height: 38px; }
 }
+
+.skip-section {
+  position: fixed;
+  top: 0.6rem;
+  left: 1rem;
+  z-index: 150;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: #080b12;
+  transform: translateY(-160%);
+}
+.skip-section:focus { transform: none; }
+@media (max-width: 960px) { .desktop-links { display: none; } }
