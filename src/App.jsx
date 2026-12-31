@@ -17,13 +17,26 @@ class DroneScene extends React.Component {
     return { failed: true };
   }
 
+  componentDidUpdate(previous) {
+    if (this.state.failed && previous.hasCustomModel && !this.props.hasCustomModel) {
+      this.setState({ failed: false });
+    }
+  }
+
+  retry = () => {
+    if (this.props.hasCustomModel) this.props.onModelFallback();
+    this.setState({ failed: false });
+  };
+
   render() {
     const style = { padding: '5rem 1.5rem', textAlign: 'center' };
     if (this.state.failed) {
       return (
         <div style={style} role="status">
           <p>3D view unavailable. You can still explore the subsystem list.</p>
-          <button type="button" className="btn btn-secondary" onClick={() => this.setState({ failed: false })}>Retry 3D</button>
+          <button type="button" className="btn btn-secondary" onClick={this.retry}>
+            {this.props.hasCustomModel ? 'Use schematic' : 'Retry 3D'}
+          </button>
           <a className="btn btn-secondary" href="#subsystems">Subsystem list</a>
         </div>
       );
@@ -191,7 +204,7 @@ export default function App() {
           </div>
           <div className="viewport-slot hero-viewport-reveal">
             <div className="viewport-hud-bar">{hasCustomModel ? <span className="mono-label">CAD GLB // LIVE 3D MODEL</span> : <span className="status-tag">REAL-TIME WEBGL2 // DIGITAL TWIN</span>}</div>
-            <div className="canvas-stage"><DroneScene mode="hero" scrollProgressRef={scrollProgressRef} hasCustomModel={hasCustomModel} /></div>
+            <div className="canvas-stage"><DroneScene onModelFallback={() => setHasCustomModel(false)} mode="hero" scrollProgressRef={scrollProgressRef} hasCustomModel={hasCustomModel} /></div>
             <div className="viewport-hud-bar"><span>MOVE CURSOR FOR PARALLAX</span><span>WEBGL2 LIVE</span></div>
           </div>
         </div>
@@ -224,7 +237,7 @@ export default function App() {
                 <span className="status-tag">{exploded ? 'EXPLODED SCHEMATIC' : '360 ORBIT // DRAG & ZOOM'}</span>
                 <div style={{ display: "flex", gap: "0.45rem" }}><button type="button" className={exploded ? "hotspot-chip active" : "hotspot-chip"} onClick={() => setExploded((v) => !v)}><Layers size={12} /> {exploded ? "ASSEMBLE" : "EXPLODE"}</button><button type="button" className="hotspot-chip" onClick={() => { setViewMode("studio"); setExploded(false); setActiveId("fc"); setResetCount(n => n + 1); }}><RotateCcw size={12} /> RESET</button></div>
               </div>
-              <div className="canvas-stage"><DroneScene mode="explorer" viewMode={viewMode} resetCount={resetCount} activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} exploded={exploded} hasCustomModel={hasCustomModel && !exploded} /></div>
+              <div className="canvas-stage"><DroneScene onModelFallback={() => setHasCustomModel(false)} mode="explorer" viewMode={viewMode} resetCount={resetCount} activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} exploded={exploded} hasCustomModel={hasCustomModel && !exploded} /></div>
               <div className="viewport-hud-bar"><span>CLICK GLOWING NODES ON DRONE</span><span>LOCKED // {current.code}</span></div>
             </div>
             <div className="explorer-panel">
