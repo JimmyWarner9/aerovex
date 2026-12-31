@@ -27,7 +27,7 @@ function useCarbonTexture() {
   }, []);
 }
 
-function CameraRig({ mode, activeSubsystem, controlsRef, scrollProgressRef, reduced }) {
+function CameraRig({ resetCount, mode, activeSubsystem, controlsRef, scrollProgressRef, reduced }) {
   const { camera } = useThree();
   useEffect(() => {
     if (mode !== 'explorer' || !activeSubsystem) return;
@@ -38,14 +38,19 @@ function CameraRig({ mode, activeSubsystem, controlsRef, scrollProgressRef, redu
       if (controlsRef.current) { controlsRef.current.target.set(hx, hy, hz); controlsRef.current.update(); }
       return;
     }
-    gsap.to(camera.position, { ...dest, duration: 0.95, ease: 'power3.out' });
+    const movement = gsap.to(camera.position, { ...dest, duration: 0.95, ease: 'power3.out' });
+    let aim;
     if (controlsRef.current) {
-      gsap.to(controlsRef.current.target, {
+      aim = gsap.to(controlsRef.current.target, {
         x: hx, y: hy, z: hz, duration: 0.95, ease: 'power3.out',
         onUpdate: () => controlsRef.current?.update(),
       });
     }
-  }, [mode, activeSubsystem, camera, controlsRef, reduced]);
+    return () => {
+      movement.kill();
+      aim?.kill();
+    };
+  }, [resetCount, mode, activeSubsystem, camera, controlsRef, reduced]);
 
   useFrame(() => {
     if (mode !== 'hero' || reduced || !scrollProgressRef) return;
@@ -229,7 +234,7 @@ function RealisticDrone({ mode, activeSubsystem, hotspots, onSelectHotspot, expl
   );
 }
 
-export default function DroneScene({ mode = 'hero', activeSubsystem = null, hotspots = [], onSelectHotspot, exploded = false, viewMode = 'studio', scrollProgressRef = null, hasCustomModel = false }) {
+export default function DroneScene({ resetCount = 0, mode = 'hero', activeSubsystem = null, hotspots = [], onSelectHotspot, exploded = false, viewMode = 'studio', scrollProgressRef = null, hasCustomModel = false }) {
   const controlsRef = useRef();
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isNight = viewMode === 'night';
@@ -249,7 +254,7 @@ export default function DroneScene({ mode = 'hero', activeSubsystem = null, hots
       {!reduced && <Sparkles count={28} scale={[8, 4.5, 6]} size={1.2} speed={0.22} opacity={isNight ? 0.45 : 0.28} color="#368BFF" />}
       <gridHelper args={[14, 28, isWire ? '#368BFF' : '#1e3a5f', '#101828']} position={[0, -0.93, 0]} />
       <ContactShadows position={[0, -0.92, 0]} opacity={isNight ? 0.8 : 0.62} scale={9} blur={2.4} />
-      <CameraRig mode={mode} activeSubsystem={activeSubsystem} controlsRef={controlsRef} scrollProgressRef={scrollProgressRef} reduced={reduced} />
+      <CameraRig resetCount={resetCount} mode={mode} activeSubsystem={activeSubsystem} controlsRef={controlsRef} scrollProgressRef={scrollProgressRef} reduced={reduced} />
       <Suspense fallback={null}>
         {hasCustomModel ? (
           <GLBDrone url="/models/aerovex-drone.glb" mode={mode} activeSubsystem={activeSubsystem} hotspots={hotspots} onSelectHotspot={onSelectHotspot} viewMode={viewMode} reduced={reduced} />
