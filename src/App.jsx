@@ -150,9 +150,10 @@ export default function App() {
             <div className="explorer-panel">
               <div>
                 <span className="mono-label">{current.code} // ACTIVE SUBSYSTEM</span>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', margin: '0.4rem 0 0.6rem' }}>{current.name}</h3>
+                <h3 aria-live="polite" aria-atomic="true" style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', margin: '0.4rem 0 0.6rem' }}>{current.name}</h3>
                 <p style={{ color: 'var(--neutral-titanium)', fontSize: '0.92rem' }}><strong>Function:</strong> {current.functionText}</p>
                 <p style={{ color: 'var(--neutral-titanium)', fontSize: '0.92rem', marginTop: '0.4rem' }}><strong>Purpose:</strong> {current.purpose}</p>
+                <p style={{ color: 'var(--neutral-titanium)', fontSize: '0.92rem', marginTop: '0.4rem' }}><strong>Connections:</strong> {current.interactions}</p>
                 <div className="signal-flow-box" style={{ marginTop: '0.85rem' }}>
                   <div><span className="mono-label" style={{ fontSize: '0.65rem' }}>INPUTS</span><div>{current.inputs.map((x) => <span className="flow-pill" key={x}>{x}</span>)}</div></div>
                   <div><span className="mono-label" style={{ fontSize: '0.65rem' }}>OUTPUTS</span><div>{current.outputs.map((x) => <span className="flow-pill out" key={x}>{x}</span>)}</div></div>
@@ -160,7 +161,7 @@ export default function App() {
               </div>
               <div className="subsystem-list">
                 {UAV_SUBSYSTEMS.map((sub) => (
-                  <button key={sub.id} type="button" className={activeId === sub.id ? 'subsystem-tab active' : 'subsystem-tab'} onClick={() => setActiveId(sub.id)}>
+                  <button key={sub.id} type="button" aria-pressed={activeId === sub.id} className={activeId === sub.id ? 'subsystem-tab active' : 'subsystem-tab'} onClick={() => setActiveId(sub.id)}>
                     <span>{sub.name}</span><span className="mono-label">{sub.code}</span>
                   </button>
                 ))}
