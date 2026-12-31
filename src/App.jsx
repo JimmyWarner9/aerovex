@@ -16,7 +16,6 @@ export default function App() {
   const [exploded, setExploded] = useState(false);
   const scrollProgressRef = useRef(0);
   const [activeId, setActiveId] = useState(UAV_SUBSYSTEMS[0].id);
-  const [sent, setSent] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
   const [scrollPct, setScrollPct] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -176,14 +175,8 @@ export default function App() {
         <div className="container two-col-grid">
           <div><span className="mono-label">04 // PROJECT CONTACT</span><h2 className="section-title">Connect With AEROVEX.</h2><p className="section-lead">Next-Generation Autonomous UAV Platform - engineering inquiry &amp; documentation portal.</p></div>
           <div>
-            {sent ? <div className="grid-card"><span className="mono-label" style={{ color: 'var(--status-success)' }}>INQUIRY LOGGED</span><p style={{ marginTop: '0.6rem', color: 'var(--neutral-titanium)' }}>Thank you for contacting the AEROVEX team.</p></div> : (
-              <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-                <input required placeholder="Full Name / Organization" className="form-input" />
-                <input required type="email" placeholder="Email Address" className="form-input" />
-                <textarea required rows="3" placeholder="Message" className="form-input" />
-                <button type="submit" className="btn btn-primary">SUBMIT INQUIRY</button>
-              </form>
-            )}
+            <p className="section-lead">Report a problem or suggest an improvement on GitHub. Issues are public. Leave out personal or confidential information.</p>
+            <a className="btn btn-primary" href="https://github.com/JimmyWarner9/aerovex/issues/new">OPEN A GITHUB ISSUE <ArrowRight size={15} /></a>
           </div>
         </div>
       </footer>
