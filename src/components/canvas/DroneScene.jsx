@@ -93,7 +93,7 @@ function GLBDrone({ url, mode, activeSubsystem, hotspots, onSelectHotspot, viewM
       <primitive object={fittedScene} />
       {mode === 'explorer' && hotspots.map((spot) => (
         <Html key={spot.id} position={spot.hotspotCoord} center distanceFactor={6}>
-          <button type="button" className={activeSubsystem?.id === spot.id ? 'hotspot-3d-btn active' : 'hotspot-3d-btn'} onClick={() => onSelectHotspot(spot.id)} title={spot.name} />
+          <button type="button" className={activeSubsystem?.id === spot.id ? 'hotspot-3d-btn active' : 'hotspot-3d-btn'} onClick={() => onSelectHotspot(spot.id)} title={spot.name} aria-label={spot.name} aria-pressed={activeSubsystem?.id === spot.id} />
         </Html>
       ))}
     </group>
@@ -222,7 +222,7 @@ function RealisticDrone({ mode, activeSubsystem, hotspots, onSelectHotspot, expl
       )}
       {mode === 'explorer' && hotspots.map((spot) => (
         <Html key={spot.id} position={spot.hotspotCoord} center distanceFactor={6}>
-          <button type="button" className={activeSubsystem?.id === spot.id ? 'hotspot-3d-btn active' : 'hotspot-3d-btn'} onClick={() => onSelectHotspot(spot.id)} title={spot.name} />
+          <button type="button" className={activeSubsystem?.id === spot.id ? 'hotspot-3d-btn active' : 'hotspot-3d-btn'} onClick={() => onSelectHotspot(spot.id)} title={spot.name} aria-label={spot.name} aria-pressed={activeSubsystem?.id === spot.id} />
         </Html>
       ))}
     </group>
