@@ -12,6 +12,7 @@ export default function AudioToggle() {
   const [trackIdx, setTrackIdx] = useState(0);
   const audioRef = useRef(null);
   const trackIdxRef = useRef(0);
+  const requestRef = useRef(0);
   const mutedByUserRef = useRef(false);
 
   const fadeTo = (audio, target) => {
@@ -31,6 +32,8 @@ export default function AudioToggle() {
   const playTrack = async (index) => {
     const el = audioRef.current;
     if (!el) return false;
+    const request = ++requestRef.current;
+    clearInterval(el._fadeTimer);
     const next = (index + PLAYLIST.length) % PLAYLIST.length;
     trackIdxRef.current = next;
     setTrackIdx(next);
@@ -40,10 +43,12 @@ export default function AudioToggle() {
     }
     try {
       await el.play();
+      if (request !== requestRef.current || audioRef.current !== el) return false;
       fadeTo(el, 0.35);
       setPlaying(true);
       return true;
     } catch {
+      if (request === requestRef.current) setPlaying(false);
       return false;
     }
   };
@@ -75,7 +80,7 @@ export default function AudioToggle() {
 
     // Try immediate autoplay on page open; if blocked by browser policy, start on first click/tap/scroll
     playTrack(0).then((ok) => {
-      if (!ok) {
+      if (!ok && audioRef.current === el && !mutedByUserRef.current) {
         window.addEventListener('click', onTrigger, { capture: true, passive: true });
         window.addEventListener('pointerdown', onTrigger, { capture: true, passive: true });
         window.addEventListener('touchstart', onTrigger, { capture: true, passive: true });
@@ -85,6 +90,8 @@ export default function AudioToggle() {
     });
 
     return () => {
+      requestRef.current += 1;
+      audioRef.current = null;
       cleanupTriggers();
       el.removeEventListener('ended', onEnded);
       clearInterval(el._fadeTimer);
@@ -97,6 +104,7 @@ export default function AudioToggle() {
     const el = audioRef.current;
     if (!el) return;
     if (playing) {
+      requestRef.current += 1;
       mutedByUserRef.current = true;
       fadeTo(el, 0);
       setPlaying(false);
