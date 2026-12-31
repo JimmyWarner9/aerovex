@@ -166,22 +166,28 @@ export default function App() {
 
   return (
     <div>
+      <a className="skip-section" href="#home">Skip to content</a>
+      <a className="skip-section" href="#explorer">Skip to 3D explorer</a>
       {showVideo && <BodyVideoBackground />}
       <header className="navbar">
         <div className="container navbar-inner">
           <a href="#home" className="brand-logo" onClick={() => setMenuOpen(false)}>AEROVEX</a>
-          <ul className="nav-links">
-            <li><a href="#home" className={activeNav === "home" ? "nav-link active" : "nav-link"}>HOME</a></li>
-            <li><a href="#about" className={activeNav === "about" ? "nav-link active" : "nav-link"}>ABOUT</a></li>
-            <li><a href="#explorer" className={activeNav === "explorer" ? "nav-link active" : "nav-link"}>3D EXPLORER</a></li>
-            <li><a href="#specifications" className={activeNav === "specifications" ? "nav-link active" : "nav-link"}>SPECS</a></li>
-            <li><a href="#contact" className={activeNav === "contact" ? "nav-link active" : "nav-link"}>CONTACT</a></li>
-          </ul>
+          <nav aria-label="Primary" className="desktop-links"><ul className="nav-links">
+            <li><a href="#home" aria-current={activeNav === "home" ? 'location' : undefined} className={activeNav === "home" ? "nav-link active" : "nav-link"}>HOME</a></li>
+            <li><a href="#about" aria-current={activeNav === "about" ? 'location' : undefined} className={activeNav === "about" ? "nav-link active" : "nav-link"}>ABOUT</a></li>
+            <li><a href="#explorer" aria-current={activeNav === "explorer" ? 'location' : undefined} className={activeNav === "explorer" ? "nav-link active" : "nav-link"}>3D EXPLORER</a></li>
+            <li><a href="#specifications" aria-current={activeNav === "specifications" ? 'location' : undefined} className={activeNav === "specifications" ? "nav-link active" : "nav-link"}>SPECS</a></li>
+            <li><a href="#contact" aria-current={activeNav === "contact" ? 'location' : undefined} className={activeNav === "contact" ? "nav-link active" : "nav-link"}>CONTACT</a></li>
+          </ul></nav>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}><AudioToggle /><a href="#explorer" className="btn btn-secondary nav-cta-hide">EXPLORE 3D</a><button type="button" className="nav-menu-btn" ref={menuButton} aria-expanded={menuOpen} aria-controls={menuOpen ? 'mobile-menu' : undefined} onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">{menuOpen ? <X size={16} /> : <Menu size={16} />}</button></div>
         </div>
-      <div className="nav-progress" style={{ width: `${scrollPct}%` }} /></header>{menuOpen && (<div id="mobile-menu" role="navigation" aria-label="Mobile" className="nav-mobile-drawer">{[["home","HOME"],["about","ABOUT"],["explorer","3D EXPLORER"],["specifications","SPECS"],["contact","CONTACT"]].map(([id, lbl]) => (<a key={id} href={`#${id}`} className={activeNav === id ? "nav-link active" : "nav-link"} onClick={() => setMenuOpen(false)}>{lbl}</a>))}</div>)}
+      <div className="nav-progress" style={{ width: `${scrollPct}%` }} /></header>{menuOpen && (<div id="mobile-menu" role="navigation" aria-label="Mobile" className="nav-mobile-drawer">{[["home","HOME"],["about","ABOUT"],["explorer","3D EXPLORER"],["specifications","SPECS"],["contact","CONTACT"]].map(([id, lbl]) => (<a key={id} href={`#${id}`} aria-current={activeNav === id ? 'location' : undefined} className={activeNav === id ? "nav-link active" : "nav-link"} onClick={() => {
+        document.getElementById(id)?.focus({ preventScroll: true });
+        setMenuOpen(false);
+      }}>{lbl}</a>))}</div>)}
 
-      <section id="home" ref={heroRef} className="hero-section tech-grid-bg">
+      <main>
+      <section tabIndex={-1} id="home" ref={heroRef} className="hero-section tech-grid-bg">
         <div className="hero-stage-bg" aria-hidden="true">{showVideo && <HeroVideoBackground />}
           <div ref={spotRef} className="hero-spotlight" />
           <span className="hero-frame-line h-top" />
@@ -210,7 +216,7 @@ export default function App() {
         </div>
       </section>
 
-      <section id="about" className="section-block">
+      <section tabIndex={-1} id="about" className="section-block">
         <div className="container two-col-grid">
           <div><span className="mono-label">01 // ABOUT AEROVEX</span><h2 className="section-title">Bridging UAV Systems &amp; Real-Time 3D Visualization.</h2></div>
           <p className="section-lead">AEROVEX replaces static 2D hardware tables with an interactive browser-native 3D platform so evaluators and students can inspect how flight controllers, ESCs, BLDC motors, sensors, and power distribution operate together.</p>
@@ -219,7 +225,7 @@ export default function App() {
         <div className="container"><div className="about-metrics"><div className="metric-cell"><div className="metric-num count-up" data-target="9" data-pad="2">09</div><div className="metric-label">Mapped UAV Subsystems</div></div><div className="metric-cell"><div className="metric-num count-up" data-target="360" data-suffix=" DEG">360 DEG</div><div className="metric-label">Interactive 3D Orbit</div></div><div className="metric-cell"><div className="metric-num count-up" data-target="60" data-suffix=" FPS">60 FPS</div><div className="metric-label">WebGL2 Render Target</div></div><div className="metric-cell"><div className="metric-num count-up" data-target="3" data-pad="2">03</div><div className="metric-label">3D Inspection Modes</div></div></div></div>
       </section>
 
-      <section id="explorer" className="section-block tech-grid-bg">
+      <section tabIndex={-1} id="explorer" className="section-block tech-grid-bg">
         <div className="container">
           <span className="mono-label">02 // INTERACTIVE 3D EXPLORER</span>
           <h2 className="section-title">9-Subsystem Inspection &amp; Signal Flow.</h2>
@@ -264,7 +270,7 @@ export default function App() {
         </div>
       </section>
 
-      <section id="specifications" className="section-block">
+      <section tabIndex={-1} id="specifications" className="section-block">
         <div className="container">
           <span className="mono-label">03 // TECHNICAL SPECIFICATIONS</span>
           <h2 className="section-title">Schema-Driven Engineering Parameters.</h2>
@@ -283,7 +289,8 @@ export default function App() {
         </div>
       </section>
 
-      <footer id="contact" className="section-block tech-grid-bg">
+      </main>
+      <footer tabIndex={-1} id="contact" className="section-block tech-grid-bg">
         <div className="container two-col-grid">
           <div><span className="mono-label">04 // PROJECT CONTACT</span><h2 className="section-title">Connect With AEROVEX.</h2><p className="section-lead">Next-Generation Autonomous UAV Platform - engineering inquiry &amp; documentation portal.</p></div>
           <div>
