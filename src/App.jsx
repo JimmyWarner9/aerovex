@@ -212,10 +212,10 @@ export default function App() {
           <div className="explorer-shell">
             <div className="viewport-slot">
               <div className="viewport-hud-bar">
-                <span className="status-tag">360 ORBIT // DRAG &amp; ZOOM</span>
+                <span className="status-tag">{exploded ? 'EXPLODED SCHEMATIC' : '360 ORBIT // DRAG & ZOOM'}</span>
                 <div style={{ display: "flex", gap: "0.45rem" }}><button type="button" className={exploded ? "hotspot-chip active" : "hotspot-chip"} onClick={() => setExploded((v) => !v)}><Layers size={12} /> {exploded ? "ASSEMBLE" : "EXPLODE"}</button><button type="button" className="hotspot-chip" onClick={() => { setExploded(false); setActiveId("fc"); setResetCount(n => n + 1); }}><RotateCcw size={12} /> RESET</button></div>
               </div>
-              <div className="canvas-stage"><DroneScene mode="explorer" resetCount={resetCount} activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} exploded={exploded} hasCustomModel={hasCustomModel} /></div>
+              <div className="canvas-stage"><DroneScene mode="explorer" resetCount={resetCount} activeSubsystem={current} hotspots={UAV_SUBSYSTEMS} onSelectHotspot={setActiveId} exploded={exploded} hasCustomModel={hasCustomModel && !exploded} /></div>
               <div className="viewport-hud-bar"><span>CLICK GLOWING NODES ON DRONE</span><span>LOCKED // {current.code}</span></div>
             </div>
             <div className="explorer-panel">
