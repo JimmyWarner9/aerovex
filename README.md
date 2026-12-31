@@ -24,7 +24,7 @@ Select **Reset** to return to the flight controller. The explorer illustrates sy
 
 ![Aerovex landing page with a rotating drone, sound controls and the Explore 3D Model button](docs/media/overview.jpg)
 
-The landing page includes animated backgrounds, optional audio, and reduced-motion support. The explorer loads the bundled GLB by default. The **Explode** and **Assemble** controls move parts of the procedural fallback model only.
+The landing page includes animated backgrounds, optional audio, and reduced-motion support. The explorer loads the bundled GLB by default. Choose **Explode** to switch to a schematic that separates the arms, battery and top plate. **Assemble** restores the loaded model without changing your subsystem selection.
 
 </details>
 
