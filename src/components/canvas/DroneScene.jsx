@@ -144,21 +144,39 @@ function RealisticDrone({ mode, activeSubsystem, hotspots, onSelectHotspot, expl
   }, [viewMode]);
 
   useEffect(() => {
+    if (mode === 'hero' && reduced && groupRef.current) {
+      groupRef.current.position.y = 0;
+    }
     if (mode === 'hero' && !reduced && groupRef.current) {
-      gsap.fromTo(groupRef.current.position, { y: 1.8 }, { y: 0, duration: 1.45, ease: 'power3.out' });
-      gsap.to(rpmRef.current, { speed: 28, duration: 1.8, ease: 'power2.out' });
+      const entrance = gsap.fromTo(groupRef.current.position, { y: 1.8 }, { y: 0, duration: 1.45, ease: 'power3.out' });
+      const rotor = gsap.to(rpmRef.current, { speed: 28, duration: 1.8, ease: 'power2.out' });
+      return () => {
+        entrance.kill();
+        rotor.kill();
+      };
     }
   }, [mode, reduced]);
 
   useEffect(() => {
     if (mode !== 'explorer') return;
-    const d = reduced ? 0 : 0.7;
-    if (topRef.current) gsap.to(topRef.current.position, { y: exploded ? 0.55 : 0.18, duration: d, ease: 'power3.out' });
-    if (batRef.current) gsap.to(batRef.current.position, { y: exploded ? -0.58 : -0.2, duration: d, ease: 'power3.out' });
+    const tweens = [];
+    const move = (position, values, delay = 0) => {
+      if (reduced) {
+        gsap.set(position, values);
+      } else {
+        tweens.push(gsap.to(position, { ...values, duration: 0.7, delay, ease: 'power3.out' }));
+      }
+    };
+    if (topRef.current) move(topRef.current.position, { y: exploded ? 0.55 : 0.18 });
+    if (batRef.current) move(batRef.current.position, { y: exploded ? -0.58 : -0.2 });
     armRefs.current.forEach((el, i) => {
       if (!el) return;
-      gsap.to(el.position, { x: exploded ? arms[i].x * 0.35 : 0, z: exploded ? arms[i].z * 0.35 : 0, duration: d, delay: i * 0.04, ease: 'power3.out' });
+      move(el.position, {
+        x: exploded ? arms[i].x * 0.35 : 0,
+        z: exploded ? arms[i].z * 0.35 : 0,
+      }, i * 0.04);
     });
+    return () => tweens.forEach(tween => tween.kill());
   }, [exploded, mode, reduced]);
 
   useFrame((state, delta) => {
@@ -247,7 +265,16 @@ function RealisticDrone({ mode, activeSubsystem, hotspots, onSelectHotspot, expl
 
 export default function DroneScene({ resetCount = 0, mode = 'hero', activeSubsystem = null, hotspots = [], onSelectHotspot, exploded = false, viewMode = 'studio', scrollProgressRef = null, hasCustomModel = false }) {
   const controlsRef = useRef();
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [reduced, setReduced] = React.useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(preference.matches);
+    preference.addEventListener('change', sync);
+    sync();
+    return () => preference.removeEventListener('change', sync);
+  }, []);
   const isNight = viewMode === 'night';
   const isWire = viewMode === 'wireframe';
   const bg = isNight ? '#020408' : isWire ? '#040a16' : '#080B12';
