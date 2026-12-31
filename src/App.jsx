@@ -3,12 +3,38 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 import { ArrowRight, Layers, Menu, RotateCcw, X } from 'lucide-react';
-import DroneScene from './components/canvas/DroneScene';
+const Scene = React.lazy(() => import('./components/canvas/DroneScene'));
 import { useAerovexGsap } from './hooks/useAerovexGsap';
 import HeroVideoBackground from './components/HeroVideoBackground';
 import BodyVideoBackground from './components/BodyVideoBackground';
 import AudioToggle from './components/AudioToggle';
 import { UAV_SUBSYSTEMS } from './data/engineeringData';
+
+class DroneScene extends React.Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    const style = { padding: '5rem 1.5rem', textAlign: 'center' };
+    if (this.state.failed) {
+      return (
+        <div style={style} role="status">
+          <p>3D view unavailable. You can still explore the subsystem list.</p>
+          <button type="button" className="btn btn-secondary" onClick={() => this.setState({ failed: false })}>Retry 3D</button>
+          <a className="btn btn-secondary" href="#subsystems">Subsystem list</a>
+        </div>
+      );
+    }
+    return (
+      <React.Suspense fallback={<div style={style} role="status">Loading 3D model…</div>}>
+        <Scene {...this.props} />
+      </React.Suspense>
+    );
+  }
+}
 
 function useBackgroundVideo() {
   const [enabled, setEnabled] = useState(false);
@@ -204,7 +230,7 @@ export default function App() {
                   <div><span className="mono-label" style={{ fontSize: '0.65rem' }}>OUTPUTS</span><div>{current.outputs.map((x) => <span className="flow-pill out" key={x}>{x}</span>)}</div></div>
                 </div>
               </div>
-              <div className="subsystem-list">
+              <div className="subsystem-list" id="subsystems" tabIndex={-1} style={{ scrollMarginTop: "var(--nav-height)" }}>
                 {UAV_SUBSYSTEMS.map((sub) => (
                   <button key={sub.id} type="button" aria-pressed={activeId === sub.id} className={activeId === sub.id ? 'subsystem-tab active' : 'subsystem-tab'} onClick={() => setActiveId(sub.id)}>
                     <span>{sub.name}</span><span className="mono-label">{sub.code}</span>
