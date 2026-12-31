@@ -72,7 +72,12 @@ export default function AudioToggle() {
       window.removeEventListener('keydown', onTrigger);
     };
 
-    const onTrigger = async () => {
+    const onTrigger = async (event) => {
+      // The corresponding React click handler owns playback for this gesture.
+      if (event.target?.closest?.('.audio-pill-group')) {
+        cleanupTriggers();
+        return;
+      }
       if (mutedByUserRef.current || !el.paused) return;
       const ok = await playTrack(trackIdxRef.current);
       if (ok) cleanupTriggers();
@@ -126,6 +131,7 @@ export default function AudioToggle() {
         type="button"
         className={playing ? 'audio-pill is-playing' : 'audio-pill'}
         onClick={toggleAudio}
+        aria-label="Soundtrack"
         aria-pressed={playing}
         title={playing ? 'Mute soundtrack' : 'Play soundtrack'}
       >
