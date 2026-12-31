@@ -78,13 +78,24 @@ function GLBDrone({ url, mode, activeSubsystem, hotspots, onSelectHotspot, viewM
   }, [scene]);
 
   useEffect(() => {
+    const wire = viewMode === 'wireframe'
+      ? new THREE.MeshBasicMaterial({ color: '#79caff', wireframe: true })
+      : null;
+    const originals = new Map();
     propsRef.current = [];
     fittedScene.traverse((o) => {
       if (o.isMesh) {
         if (/prop|rotor|blade|fan/i.test(o.name)) propsRef.current.push(o);
-        if (o.material) o.material.wireframe = viewMode === 'wireframe';
+        if (wire && o.material) {
+          originals.set(o, o.material);
+          o.material = Array.isArray(o.material) ? o.material.map(() => wire) : wire;
+        }
       }
     });
+    return () => {
+      originals.forEach((material, mesh) => { mesh.material = material; });
+      wire?.dispose();
+    };
   }, [fittedScene, viewMode]);
 
   useFrame((state, delta) => {
