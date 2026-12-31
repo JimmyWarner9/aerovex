@@ -37,7 +37,33 @@ export default function App() {
     };
   }, [menuOpen]);
 
-  useEffect(() => { const onScroll = () => { const h = document.documentElement.scrollHeight - window.innerHeight; setScrollPct(h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0); }; window.addEventListener('scroll', onScroll, { passive: true }); const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActiveNav(e.target.id); }), { rootMargin: '-40% 0px -50% 0px' }); ['home','about','explorer','specifications','contact'].forEach((id) => { const n = document.getElementById(id); if (n) io.observe(n); }); return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); }; }, []);
+  useEffect(() => {
+    const updateProgress = () => {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = range > 0 ? 100 * window.scrollY / range : 0;
+      setScrollPct(Math.max(0, Math.min(100, percent)));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    const resize = window.ResizeObserver && new ResizeObserver(updateProgress);
+    resize?.observe(document.body);
+    const sections = window.IntersectionObserver && new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActiveNav(entry.target.id);
+      }
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    for (const id of ['home', 'about', 'explorer', 'specifications', 'contact']) {
+      const section = document.getElementById(id);
+      if (section) sections?.observe(section);
+    }
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+      resize?.disconnect();
+      sections?.disconnect();
+    };
+  }, []);
   const [hasCustomModel, setHasCustomModel] = useState(false);
   useEffect(() => { fetch('/models/aerovex-drone.glb', { method: 'HEAD' }).then((r) => { if (r.ok && !r.headers.get('content-type')?.includes('text/html')) setHasCustomModel(true); }).catch(() => {}); }, []);
   useAerovexGsap(activeId);
