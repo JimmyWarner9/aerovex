@@ -10,7 +10,25 @@ import BodyVideoBackground from './components/BodyVideoBackground';
 import AudioToggle from './components/AudioToggle';
 import { UAV_SUBSYSTEMS } from './data/engineeringData';
 
+function useBackgroundVideo() {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = navigator.connection;
+    const update = () => setEnabled(!motion.matches && !connection?.saveData);
+    update();
+    motion.addEventListener('change', update);
+    connection?.addEventListener('change', update);
+    return () => {
+      motion.removeEventListener('change', update);
+      connection?.removeEventListener('change', update);
+    };
+  }, []);
+  return enabled;
+}
+
 export default function App() {
+  const showVideo = useBackgroundVideo();
   const heroRef = useRef(null);
   const spotRef = useRef(null);
   const [resetCount, setResetCount] = useState(0);
@@ -108,7 +126,7 @@ export default function App() {
 
   return (
     <div>
-      <BodyVideoBackground />
+      {showVideo && <BodyVideoBackground />}
       <header className="navbar">
         <div className="container navbar-inner">
           <a href="#home" className="brand-logo" onClick={() => setMenuOpen(false)}>AEROVEX</a>
@@ -124,7 +142,7 @@ export default function App() {
       <div className="nav-progress" style={{ width: `${scrollPct}%` }} /></header>{menuOpen && (<div id="mobile-menu" role="navigation" aria-label="Mobile" className="nav-mobile-drawer">{[["home","HOME"],["about","ABOUT"],["explorer","3D EXPLORER"],["specifications","SPECS"],["contact","CONTACT"]].map(([id, lbl]) => (<a key={id} href={`#${id}`} className={activeNav === id ? "nav-link active" : "nav-link"} onClick={() => setMenuOpen(false)}>{lbl}</a>))}</div>)}
 
       <section id="home" ref={heroRef} className="hero-section tech-grid-bg">
-        <div className="hero-stage-bg" aria-hidden="true"><HeroVideoBackground />
+        <div className="hero-stage-bg" aria-hidden="true">{showVideo && <HeroVideoBackground />}
           <div ref={spotRef} className="hero-spotlight" />
           <span className="hero-frame-line h-top" />
           <span className="hero-frame-line h-bot" />
