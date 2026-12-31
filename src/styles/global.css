@@ -122,3 +122,9 @@ section, footer { scroll-margin-top: 76px; }
   .spec-row, .explorer-panel, .grid-card { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .eq-bars i { animation: none; }
+  .nav-progress { transition: none; }
+}
