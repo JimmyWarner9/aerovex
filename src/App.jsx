@@ -49,12 +49,16 @@ class DroneScene extends React.Component {
   }
 }
 
-function useBackgroundVideo() {
+function useMotionPreferences() {
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const connection = navigator.connection;
-    const update = () => setEnabled(!motion.matches && !connection?.saveData);
+    const update = () => {
+      setReduced(motion.matches);
+      setEnabled(!motion.matches && !connection?.saveData);
+    };
     update();
     motion.addEventListener('change', update);
     connection?.addEventListener('change', update);
@@ -63,11 +67,11 @@ function useBackgroundVideo() {
       connection?.removeEventListener('change', update);
     };
   }, []);
-  return enabled;
+  return { reduced, showVideo: enabled };
 }
 
 export default function App() {
-  const showVideo = useBackgroundVideo();
+  const { reduced, showVideo } = useMotionPreferences();
   const heroRef = useRef(null);
   const spotRef = useRef(null);
   const [resetCount, setResetCount] = useState(0);
@@ -125,11 +129,10 @@ export default function App() {
   }, []);
   const [hasCustomModel, setHasCustomModel] = useState(false);
   useEffect(() => { fetch('/models/aerovex-drone.glb', { method: 'HEAD' }).then((r) => { if (r.ok && !r.headers.get('content-type')?.includes('text/html')) setHasCustomModel(true); }).catch(() => {}); }, []);
-  useAerovexGsap(activeId);
+  useAerovexGsap(activeId, reduced);
   const current = UAV_SUBSYSTEMS.find((s) => s.id === activeId) || UAV_SUBSYSTEMS[0];
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
     const ctx = gsap.context(() => {
@@ -147,8 +150,10 @@ export default function App() {
         );
     }, heroRef);
 
-    const xTo = gsap.quickTo(spotRef.current, 'x', { duration: 0.85, ease: 'power3.out' });
-    const yTo = gsap.quickTo(spotRef.current, 'y', { duration: 0.85, ease: 'power3.out' });
+    const spot = spotRef.current;
+    const originalTransform = spot.style.transform;
+    const xTo = gsap.quickTo(spot, 'x', { duration: 0.85, ease: 'power3.out' });
+    const yTo = gsap.quickTo(spot, 'y', { duration: 0.85, ease: 'power3.out' });
     const onMove = (e) => {
       if (!heroRef.current) return;
       const rect = heroRef.current.getBoundingClientRect();
@@ -161,8 +166,11 @@ export default function App() {
     return () => {
       ctx.revert();
       window.removeEventListener('pointermove', onMove);
+      xTo.tween.kill();
+      yTo.tween.kill();
+      spot.style.transform = originalTransform;
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div>
