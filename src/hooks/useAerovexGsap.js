@@ -4,9 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function useAerovexGsap(activeId) {
+export function useAerovexGsap(activeId, reduced) {
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
     const cleanups = [];
@@ -26,6 +25,7 @@ export function useAerovexGsap(activeId) {
         btn.addEventListener('pointermove', onMove);
         btn.addEventListener('pointerleave', onLeave);
         cleanups.push(() => {
+          gsap.killTweensOf(btn, 'x,y');
           btn.removeEventListener('pointermove', onMove);
           btn.removeEventListener('pointerleave', onLeave);
         });
@@ -63,6 +63,8 @@ export function useAerovexGsap(activeId) {
 
       // 5. Live Number Count-Ups
       document.querySelectorAll('.count-up').forEach((el) => {
+        const finalText = el.textContent;
+        cleanups.push(() => { el.textContent = finalText; });
         const target = Number(el.dataset.target || 0);
         const suffix = el.dataset.suffix || '';
         const pad = Number(el.dataset.pad || 0);
@@ -82,21 +84,21 @@ export function useAerovexGsap(activeId) {
     });
 
     return () => {
-      cleanups.forEach((fn) => fn());
       ctx.revert();
+      cleanups.forEach((fn) => fn());
     };
-  }, []);
+  }, [reduced]);
 
   // 3. Synced 3D Explorer Panel Transitions on Hotspot / Tab Change
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
     const targets = document.querySelectorAll('.explorer-panel h3, .explorer-panel p, .signal-flow-box, .flow-pill');
     if (!targets.length) return;
-    gsap.fromTo(
+    const transition = gsap.fromTo(
       targets,
       { y: 12, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.36, stagger: 0.03, ease: 'power2.out', overwrite: 'auto' }
     );
-  }, [activeId]);
+    return () => transition.revert();
+  }, [activeId, reduced]);
 }
